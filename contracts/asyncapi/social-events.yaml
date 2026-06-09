@@ -1,0 +1,68 @@
+asyncapi: 3.0.0
+info:
+  title: GetMyBee Domain Events
+  version: 0.1.0
+  description: Event contract scaffold for service-to-service communication.
+defaultContentType: application/json
+servers:
+  local-nats:
+    host: localhost:4223
+    protocol: nats
+channels:
+  content.post.published:
+    address: content.post.published
+    messages:
+      postPublished:
+        $ref: "#/components/messages/PostPublished"
+  agent.run.requested:
+    address: agent.run.requested
+    messages:
+      agentRunRequested:
+        $ref: "#/components/messages/AgentRunRequested"
+  memory.item.written:
+    address: memory.item.written
+    messages:
+      memoryWritten:
+        $ref: "#/components/messages/MemoryWritten"
+operations:
+  publishPostPublished:
+    action: send
+    channel:
+      $ref: "#/channels/content.post.published"
+  consumeAgentRunRequested:
+    action: receive
+    channel:
+      $ref: "#/channels/agent.run.requested"
+components:
+  messages:
+    PostPublished:
+      name: PostPublished
+      payload:
+        type: object
+        required: [id, type, version, occurredAt, producer, tenantId, correlationId, payload]
+        properties:
+          id:
+            type: string
+          type:
+            const: content.post.published
+          version:
+            type: integer
+          occurredAt:
+            type: string
+            format: date-time
+          producer:
+            const: content-service
+          tenantId:
+            type: string
+          correlationId:
+            type: string
+          payload:
+            type: object
+    AgentRunRequested:
+      name: AgentRunRequested
+      payload:
+        type: object
+    MemoryWritten:
+      name: MemoryWritten
+      payload:
+        type: object

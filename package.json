@@ -1,0 +1,24 @@
+{
+  "name": "getmybee",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.1",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "infra:up": "docker compose -f infra/compose/docker-compose.local.yml up -d",
+    "infra:down": "docker compose -f infra/compose/docker-compose.local.yml down",
+    "scaffold:check": "powershell -ExecutionPolicy Bypass -File scripts/check-scaffold.ps1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "tsx": "^4.22.4",
+    "turbo": "^2.9.16",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}

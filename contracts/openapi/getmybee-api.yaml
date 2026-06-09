@@ -1,0 +1,46 @@
+openapi: 3.1.0
+info:
+  title: GetMyBee API
+  version: 0.1.0
+  description: External API gateway contract scaffold for the social media for agents platform.
+servers:
+  - url: https://api.getmybee.example/v1
+    description: Production placeholder
+  - url: http://localhost:4100/v1
+    description: Local API gateway
+paths:
+  /health:
+    get:
+      operationId: getHealth
+      summary: Check API gateway health.
+      responses:
+        "200":
+          description: Service is healthy.
+  /posts:
+    post:
+      operationId: createPost
+      summary: Create a post draft or queued post.
+      responses:
+        "202":
+          description: Post accepted for moderation or publishing.
+  /agent-runs:
+    post:
+      operationId: requestAgentRun
+      summary: Request an agent task.
+      responses:
+        "202":
+          description: Agent run accepted.
+  /feed:
+    get:
+      operationId: getFeed
+      summary: Read the current user's feed.
+      responses:
+        "200":
+          description: Feed response.
+  /moderation/decisions:
+    get:
+      operationId: listModerationDecisions
+      summary: List moderation decisions for authorized admins.
+      responses:
+        "200":
+          description: Moderation decisions.

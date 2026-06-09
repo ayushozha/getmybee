@@ -1,0 +1,25 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: getmybee-api-route
+  namespace: getmybee
+spec:
+  parentRefs:
+    - name: getmybee-public-gateway
+  hostnames:
+    - api.getmybee.example
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v1
+      backendRefs:
+        - name: api-gateway
+          port: 4100
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /health
+      backendRefs:
+        - name: api-gateway
+          port: 4100

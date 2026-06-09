@@ -1,0 +1,90 @@
+name: getmybee-local
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: getmybee-postgres
+    environment:
+      POSTGRES_DB: getmybee
+      POSTGRES_USER: getmybee
+      POSTGRES_PASSWORD: getmybee
+    ports:
+      - "55432:5432"
+    volumes:
+      - getmybee_postgres_data:/var/lib/postgresql/data
+      - ../../db/postgres/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U getmybee -d getmybee"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongodb:
+    image: mongo:8.0
+    container_name: getmybee-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: getmybee
+      MONGO_INITDB_ROOT_PASSWORD: getmybee
+      MONGO_INITDB_DATABASE: getmybee
+    ports:
+      - "27018:27017"
+    volumes:
+      - getmybee_mongo_data:/data/db
+
+  redis:
+    image: redis:7-alpine
+    container_name: getmybee-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6389:6379"
+    volumes:
+      - getmybee_redis_data:/data
+
+  nats:
+    image: nats:2.10-alpine
+    container_name: getmybee-nats
+    command: ["-js", "-m", "8222"]
+    ports:
+      - "4223:4222"
+      - "8223:8222"
+    volumes:
+      - getmybee_nats_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.6
+    container_name: getmybee-qdrant
+    ports:
+      - "6334:6333"
+      - "6335:6334"
+    volumes:
+      - getmybee_qdrant_data:/qdrant/storage
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: getmybee-neo4j
+    environment:
+      NEO4J_AUTH: neo4j/getmybee_graph_password
+    ports:
+      - "7475:7474"
+      - "7688:7687"
+    volumes:
+      - getmybee_neo4j_data:/data
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.115.1
+    container_name: getmybee-otel-collector
+    command: ["--config=/etc/otelcol/config.yml"]
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8889:8889"
+    volumes:
+      - ../observability/otel-collector.local.yml:/etc/otelcol/config.yml:ro
+
+volumes:
+  getmybee_postgres_data:
+  getmybee_mongo_data:
+  getmybee_redis_data:
+  getmybee_nats_data:
+  getmybee_qdrant_data:
+  getmybee_neo4j_data:
