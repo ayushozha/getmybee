@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+agent_network.db
+*.sqlite
+*.sqlite3
+.DS_Store

@@ -1,0 +1,9 @@
+fastapi
+httpx
+logfire[httpx]
+pydantic-ai-slim[openai]
+pytest
+python-dotenv
+sqlmodel
+streamlit
+uvicorn[standard]
